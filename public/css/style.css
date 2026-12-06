@@ -313,6 +313,58 @@ p {
   color: #a9d5ff;
 }
 
+.compact-button {
+  margin-top: 18px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.outreach-card {
+  max-width: 820px;
+  padding: 28px;
+  background: #142238;
+  border: 1px solid #2b405b;
+  border-radius: 14px;
+}
+
+.outreach-card label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: bold;
+}
+
+.outreach-card input,
+.outreach-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #42536b;
+  border-radius: 8px;
+  background: #0b1424;
+  color: #ffffff;
+  font: inherit;
+}
+
+.outreach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.outreach-actions .button,
+.outreach-actions .nav-button {
+  margin-top: 0;
+}
+
+.notice {
+  max-width: 820px;
+  padding: 14px 18px;
+  border-left: 3px solid #78c2ff;
+  background: #142238;
+  font-size: 15px;
+}
+
 @media (max-width: 760px) {
   .filter-grid {
     grid-template-columns: 1fr;
