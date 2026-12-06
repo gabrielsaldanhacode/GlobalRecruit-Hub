@@ -12,6 +12,7 @@ const profileRoutes = require("./routes/profileRoutes");
 const coachRoutes = require("./routes/coachRoutes");
 const savedCoachRoutes = require("./routes/savedCoachRoutes");
 const outreachRoutes = require("./routes/outreachRoutes");
+const outreachLogRoutes = require("./routes/outreachLogRoutes");
 const pdfRoutes = require("./routes/pdfRoutes");
 const { securityHeaders, sameOrigin } = require("./middleware/security");
 
@@ -59,6 +60,7 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/coaches", coachRoutes);
 app.use("/api/saved-coaches", savedCoachRoutes);
 app.use("/api/outreach", outreachRoutes);
+app.use("/api/outreach-log", outreachLogRoutes);
 app.use("/api/recruiting-pdf", pdfRoutes);
 
 // Existing health-check endpoint

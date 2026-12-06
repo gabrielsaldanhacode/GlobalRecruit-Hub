@@ -357,6 +357,36 @@ p {
   margin-top: 0;
 }
 
+.tracker-form,
+.record-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.tracker-form select,
+.tracker-form input,
+.record-fields select,
+.record-fields input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #42536b;
+  border-radius: 8px;
+  background: #0b1424;
+  color: #ffffff;
+  font: inherit;
+}
+
+.tracker-form .button {
+  margin-top: 8px;
+  border: 0;
+  cursor: pointer;
+}
+
+.record-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
 .notice {
   max-width: 820px;
   padding: 14px 18px;
@@ -367,6 +397,10 @@ p {
 
 @media (max-width: 760px) {
   .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .record-fields {
     grid-template-columns: 1fr;
   }
 }

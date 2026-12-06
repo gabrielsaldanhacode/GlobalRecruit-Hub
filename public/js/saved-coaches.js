@@ -25,7 +25,12 @@ function coachCard(coach) {
   draft.href = `/outreach.html?coach=${encodeURIComponent(coach.id)}`;
   draft.textContent = "Draft outreach";
 
-  card.append(name, details, source, draft, remove);
+  const track = document.createElement("a");
+  track.className = "button compact-button";
+  track.href = `/outreach-tracker.html?coach=${encodeURIComponent(coach.id)}`;
+  track.textContent = "Log outreach";
+
+  card.append(name, details, source, draft, track, remove);
   return card;
 }
 

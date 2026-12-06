@@ -5,6 +5,7 @@ const subject = document.getElementById("outreach-subject");
 const body = document.getElementById("outreach-body");
 const copyButton = document.getElementById("copy-draft");
 const mailto = document.getElementById("open-mailto");
+const logOutreach = document.getElementById("log-outreach");
 
 function mailtoUrl(email) {
   return `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`;
@@ -32,6 +33,7 @@ async function loadDraft() {
     if (!response.ok) throw new Error(data.error || "Unable to create outreach draft.");
 
     context.textContent = `Draft for ${data.coach.name} at ${data.coach.college}.`;
+    logOutreach.href = `/outreach-tracker.html?coach=${encodeURIComponent(data.coach.id)}`;
     subject.value = data.draft.subject;
     body.value = data.draft.body;
     if (data.coach.email) {
