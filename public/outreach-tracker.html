@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach Tracker | GlobalRecruit Hub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">GlobalRecruit Hub</a>
+    <nav aria-label="Main navigation">
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/saved-coaches.html">Saved coaches</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <span class="tag">My recruiting process</span>
+    <h1>Outreach tracker</h1>
+    <p>Privately track the coaches you plan to contact, have contacted, or heard back from.</p>
+    <p id="tracker-message" class="form-message" role="status" aria-live="polite"></p>
+
+    <section class="outreach-card">
+      <h2>Log outreach</h2>
+      <form id="outreach-log-form" class="tracker-form">
+        <label for="tracker-coach">Saved coach</label>
+        <select id="tracker-coach" required></select>
+        <label for="tracker-date">Date</label>
+        <input id="tracker-date" type="date" required>
+        <label for="tracker-channel">Channel</label>
+        <select id="tracker-channel" required>
+          <option value="email">Email</option>
+          <option value="phone">Phone</option>
+          <option value="other">Other</option>
+        </select>
+        <label for="tracker-status">Status</label>
+        <select id="tracker-status" required>
+          <option value="planned">Planned</option>
+          <option value="sent">Sent</option>
+          <option value="replied">Replied</option>
+        </select>
+        <button class="button form-button" type="submit">Save outreach record</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="outreach-history-heading">
+      <h2 id="outreach-history-heading">My outreach history</h2>
+      <div id="outreach-history" class="dashboard-grid"></div>
+    </section>
+  </main>
+  <script src="/js/outreach-tracker.js" defer></script>
+</body>
+</html>

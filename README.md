@@ -8,7 +8,7 @@ GlobalRecruit Hub helps international athletes put together the information a co
 
 Render runs one Express application. It serves the pages in `public/` and handles the API requests those pages make. For example, when an athlete saves a profile, the profile route takes the athlete ID from the session. The profile model uses that ID in a parameterized SQL query against Neon PostgreSQL. Saving the profile again updates the same row.
 
-The PDF route reads that same profile and passes it to the recruiting PDF service for formatting. The coach directory reads from `src/data/coaches.js`, where each entry has an official source and a review date. Updating a directory entry requires a new deployment.
+The PDF route reads that same profile and passes it to the recruiting PDF service for formatting. The coach directory reads from `src/data/coaches.js`, where each entry has an official source and a review date. Updating a directory entry requires a new deployment. The outreach tracker stores athlete-owned records in PostgreSQL and maps the saved coach ID back to that reviewed directory entry when it displays the history.
 
 ## Local setup
 
@@ -53,6 +53,10 @@ Use **Save coach** in the directory to keep a private shortlist, or open `/saved
 ## Outreach drafts
 
 From a saved coach, choose **Draft outreach** to open an editable email draft. The server builds it only from the athlete's saved profile and the selected coach's reviewed directory information. `POST /api/outreach/draft` rejects unsaved contacts and incomplete profiles. The app never sends email: the athlete reviews the text, copies it or opens their own email app where supported, and attaches the recruiting PDF manually.
+
+## Outreach tracker
+
+Open `/outreach-tracker.html` from a saved coach or the saved-coaches navigation to privately log a planned, sent, or replied contact. An entry must use one of that athlete's saved coaches, a real calendar date, and one of the supported channels: email, phone, or other. `GET`, `POST`, and `PATCH /api/outreach-log` all scope records to the signed-in athlete, so an athlete cannot read or update another athlete's history.
 
 ## Recruiting PDF
 
