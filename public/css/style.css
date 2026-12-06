@@ -241,6 +241,24 @@ textarea:focus-visible {
   font-size: 15px;
 }
 
+.pdf-layout-label {
+  display: block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#pdf-layout {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #42536b;
+  border-radius: 8px;
+  background: #0b1424;
+  color: #ffffff;
+  font: inherit;
+}
+
 .coming-soon {
   display: inline-block;
   color: #78c2ff;
