@@ -1,16 +1,30 @@
 const coaches = require("../src/data/coaches");
 const router = require("../src/routes/coachRoutes");
+
 const handler = router.stack.find(layer => layer.route).route.stack[0].handle;
 
-test("directory has five distinct official sources with a checked date", () => {
+function createResponse() {
+  return {
+    status: jest.fn().mockReturnThis(),
+    json: jest.fn()
+  };
+}
+
+test("directory has five distinct official sources with filter data", () => {
   expect(coaches).toHaveLength(5);
   expect(new Set(coaches.map(coach => coach.college)).size).toBe(5);
+
   for (const coach of coaches) {
     expect(coach.name).toBeTruthy();
     expect(coach.sport).toBeTruthy();
+    expect(coach.state).toBeTruthy();
+    expect(coach.division).toBeTruthy();
     expect(coach.source_url).toMatch(/^https:\/\//);
     expect(coach.checked_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    if (coach.email) expect(coach.email).toContain("@");
+
+    if (coach.email) {
+      expect(coach.email).toContain("@");
+    }
   }
 });
 
@@ -20,10 +34,46 @@ test("search matches coach and school, ignoring case", () => {
   expect(router.searchCoaches("no such school")).toEqual([]);
 });
 
-test("API returns empty results and bounds search input", () => {
-  const res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
-  handler({ query: { q: "no such school" } }, res);
-  expect(res.json).toHaveBeenCalledWith({ coaches: [] });
-  handler({ query: { q: "x".repeat(101) } }, res);
-  expect(res.status).toHaveBeenCalledWith(400);
+test("filters combine sport, state, and division", () => {
+  const naiaMichigan = router.filterCoaches({
+    sport: "Men's Soccer",
+    state: "Michigan",
+    division: "NAIA"
+  });
+
+  expect(naiaMichigan).toHaveLength(3);
+  expect(naiaMichigan.map(coach => coach.name)).toEqual([
+    "Mark Zathey",
+    "Will Dyer",
+    "Luke Ruff"
+  ]);
+
+  expect(router.filterCoaches({ division: "NCAA Division II" })[0].name).toBe("Chris Hughes");
+  expect(router.filterCoaches({ division: "NCAA Division III" })[0].name).toBe("Ryan Souders");
+  expect(router.filterCoaches({ state: "Ohio" })).toEqual([]);
+});
+
+test("API returns filtered results, empty results, and rejects invalid filter input", () => {
+  const filteredResponse = createResponse();
+
+  handler(
+    {
+      query: {
+        state: "Michigan",
+        division: "NAIA"
+      }
+    },
+    filteredResponse
+  );
+
+  expect(filteredResponse.json).toHaveBeenCalledTimes(1);
+  expect(filteredResponse.json.mock.calls[0][0].coaches).toHaveLength(3);
+
+  const emptyResponse = createResponse();
+  handler({ query: { q: "no such school" } }, emptyResponse);
+  expect(emptyResponse.json).toHaveBeenCalledWith({ coaches: [] });
+
+  const invalidResponse = createResponse();
+  handler({ query: { division: "x".repeat(61) } }, invalidResponse);
+  expect(invalidResponse.status).toHaveBeenCalledWith(400);
 });
