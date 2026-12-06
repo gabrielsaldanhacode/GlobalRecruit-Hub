@@ -32,6 +32,10 @@ router.put("/", async (req, res) => {
     return res.status(400).json({ error: "Academic context must be at most 300 characters." });
   }
   profile.academic_context = body.academic_context?.trim() || null;
+  if (body.achievements != null && (typeof body.achievements !== "string" || body.achievements.length > 1200)) {
+    return res.status(400).json({ error: "Achievements must be at most 1200 characters." });
+  }
+  profile.achievements = body.achievements?.trim() || null;
   if (body.gpa == null || body.gpa === "") profile.gpa = null;
   else if (typeof body.gpa !== "number" || !Number.isFinite(body.gpa) || body.gpa < 0 || body.gpa > 4 || Math.round(body.gpa * 100) !== body.gpa * 100) {
     return res.status(400).json({ error: "GPA must be a number between 0 and 4 with at most two decimal places." });

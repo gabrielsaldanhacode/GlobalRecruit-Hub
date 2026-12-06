@@ -1,10 +1,12 @@
 const express = require("express");
 const profileModel = require("../models/profileModel");
-const { missingFields, writePdf } = require("../services/recruitingPdf");
+const { missingFields, isLayout, writePdf } = require("../services/recruitingPdf");
 const router = express.Router();
 
 router.get("/", async (req, res) => {
   if (!req.session.athleteId) return res.status(401).json({ error: "Authentication required." });
+  const layout = req.query?.layout || "classic";
+  if (!isLayout(layout)) return res.status(400).json({ error: "Choose a valid PDF layout." });
   let profile;
   try {
     profile = await profileModel.findByAthleteId(req.session.athleteId);
@@ -28,7 +30,7 @@ router.get("/", async (req, res) => {
     "Cache-Control": "private, no-store"
   });
   doc.pipe(res);
-  writePdf(doc, profile);
+  writePdf(doc, profile, layout);
 });
 
 module.exports = router;

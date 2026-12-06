@@ -4,12 +4,15 @@ const athleteEmail = document.getElementById("athlete-email");
 const logoutButton = document.getElementById("logout-button");
 const dashboardMessage = document.getElementById("dashboard-message");
 const downloadPdf = document.getElementById("download-pdf");
+const pdfLayout = document.getElementById("pdf-layout");
 
 downloadPdf.addEventListener("click", async event => {
   event.preventDefault();
   dashboardMessage.textContent = "";
   try {
-    const response = await fetch(downloadPdf.href, { credentials: "same-origin" });
+    const endpoint = new URL(downloadPdf.href, window.location.origin);
+    endpoint.searchParams.set("layout", pdfLayout.value);
+    const response = await fetch(endpoint, { credentials: "same-origin" });
     if (response.status === 401) {
       window.location.replace("/login.html");
       return;
@@ -21,7 +24,7 @@ downloadPdf.addEventListener("click", async event => {
     const url = URL.createObjectURL(await response.blob());
     const link = document.createElement("a");
     link.href = url;
-    link.download = "recruiting-profile.pdf";
+    link.download = `recruiting-profile-${pdfLayout.value}.pdf`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   } catch (error) {

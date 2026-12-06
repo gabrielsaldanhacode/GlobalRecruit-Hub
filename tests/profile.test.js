@@ -12,7 +12,7 @@ function context(body, athleteId = "1") {
   return { req, res };
 }
 const valid = { full_name: "Alex Athlete", country: "Brazil", sport: "Soccer", position: "Midfielder",
-  academic_context: "Computer Science", gpa: 3.8, graduation_year: 2027,
+  academic_context: "Computer Science", achievements: "Team captain", gpa: 3.8, graduation_year: 2027,
   highlight_url: "https://example.com/highlights" };
 
 beforeEach(() => jest.resetAllMocks());
@@ -45,7 +45,7 @@ test("saves normalized fields under the session athlete ID", async () => {
 test.each([
   { full_name: "" }, { sport: "" }, { graduation_year: 1999 }, { graduation_year: "2027" },
   { gpa: 4.1 }, { gpa: -0.1 }, { gpa: 3.123 }, { highlight_url: "http://example.com" },
-  { highlight_url: "not-a-url" }, { academic_context: "x".repeat(301) },
+  { highlight_url: "not-a-url" }, { academic_context: "x".repeat(301) }, { achievements: "x".repeat(1201) },
   { academic_context: "", gpa: null }
 ])("rejects invalid profile field %j", async changes => {
   const { req, res } = context({ ...valid, ...changes });
