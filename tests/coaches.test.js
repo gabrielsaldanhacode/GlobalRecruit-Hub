@@ -15,6 +15,7 @@ test("directory has five distinct official sources with filter data", () => {
   expect(new Set(coaches.map(coach => coach.college)).size).toBe(5);
 
   for (const coach of coaches) {
+    expect(coach.id).toMatch(/^[a-z0-9-]+$/);
     expect(coach.name).toBeTruthy();
     expect(coach.sport).toBeTruthy();
     expect(coach.state).toBeTruthy();

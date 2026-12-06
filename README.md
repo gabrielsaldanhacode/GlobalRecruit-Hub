@@ -44,7 +44,11 @@ After signing in, open `/profile.html` from the dashboard. `GET /api/profile` re
 
 ## Coach directory
 
-Open `/coaches.html` from the dashboard. The directory contains five manually checked men's soccer contacts from official athletics pages, each with a source link and review date. `GET /api/coaches?q=` searches coach names and schools. Contact information is a snapshot. Recheck the official source before outreach. Edit `src/data/coaches.js` only after checking the official page and updating the review date.
+Open `/coaches.html` from the dashboard. The directory contains five manually checked men's soccer contacts from official athletics pages, each with a source link and review date. Search by coach or school and narrow the list by sport, state, or division. Contact information is a snapshot. Recheck the official source before outreach. Edit `src/data/coaches.js` only after checking the official page and updating the review date.
+
+## Saved coaches
+
+Use **Save coach** in the directory to keep a private shortlist, or open `/saved-coaches.html` from the dashboard to view and remove saved contacts. `POST /api/saved-coaches` and `DELETE /api/saved-coaches/:coachId` require a signed-in athlete and use the session athlete ID, so one athlete cannot view or change another athlete's shortlist. The database enforces one saved relationship per athlete and coach; saving the same coach again is safe and does not create a duplicate.
 
 ## Recruiting PDF
 

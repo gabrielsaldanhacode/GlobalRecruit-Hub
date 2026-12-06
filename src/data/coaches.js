@@ -1,6 +1,7 @@
 // Reviewed against the linked official athletics pages on 2026-11-15.
 module.exports = [
   {
+    id: "madonna-mark-zathey",
     name: "Mark Zathey",
     college: "Madonna University",
     sport: "Men's Soccer",
@@ -11,6 +12,7 @@ module.exports = [
     checked_date: "2026-11-15"
   },
   {
+    id: "lawrence-tech-will-dyer",
     name: "Will Dyer",
     college: "Lawrence Technological University",
     sport: "Men's Soccer",
@@ -21,6 +23,7 @@ module.exports = [
     checked_date: "2026-11-15"
   },
   {
+    id: "davenport-chris-hughes",
     name: "Chris Hughes",
     college: "Davenport University",
     sport: "Men's Soccer",
@@ -31,6 +34,7 @@ module.exports = [
     checked_date: "2026-11-15"
   },
   {
+    id: "aquinas-luke-ruff",
     name: "Luke Ruff",
     college: "Aquinas College",
     sport: "Men's Soccer",
@@ -41,6 +45,7 @@ module.exports = [
     checked_date: "2026-11-15"
   },
   {
+    id: "calvin-ryan-souders",
     name: "Ryan Souders",
     college: "Calvin University",
     sport: "Men's Soccer",
