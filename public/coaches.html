@@ -7,16 +7,60 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header class="site-header"><a class="logo" href="/">GlobalRecruit Hub</a><nav aria-label="Main navigation"><a href="/dashboard.html">Dashboard</a></nav></header>
+  <header class="site-header">
+    <a class="logo" href="/">GlobalRecruit Hub</a>
+    <nav aria-label="Main navigation">
+      <a href="/dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
   <main class="dashboard-container">
     <span class="tag">Verified sources</span>
     <h1>Find college coaches</h1>
     <p>These contacts were checked against official athletics pages. Check the linked source again before reaching out.</p>
-    <label for="coach-search">Search by coach or school</label>
-    <input id="coach-search" type="search" maxlength="100" placeholder="Coach name or college">
+
+    <form id="coach-filters" class="filter-form">
+      <div class="filter-grid">
+        <div class="filter-field">
+          <label for="coach-search">Search by coach or school</label>
+          <input id="coach-search" type="search" maxlength="100" placeholder="Coach name or college">
+        </div>
+
+        <div class="filter-field">
+          <label for="sport-filter">Sport</label>
+          <select id="sport-filter">
+            <option value="">All sports</option>
+            <option value="Men's Soccer">Men's Soccer</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="state-filter">State</label>
+          <select id="state-filter">
+            <option value="">All states</option>
+            <option value="Michigan">Michigan</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="division-filter">Division</label>
+          <select id="division-filter">
+            <option value="">All divisions</option>
+            <option value="NAIA">NAIA</option>
+            <option value="NCAA Division II">NCAA Division II</option>
+            <option value="NCAA Division III">NCAA Division III</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="clear-filters" class="nav-button" type="button">Clear filters</button>
+    </form>
+
     <p id="coach-message" class="form-message" role="status" aria-live="polite"></p>
     <div id="coach-list" class="dashboard-grid"></div>
   </main>
+
   <script src="/js/coaches.js" defer></script>
 </body>
 </html>
