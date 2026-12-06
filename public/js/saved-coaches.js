@@ -20,7 +20,12 @@ function coachCard(coach) {
   remove.textContent = "Remove";
   remove.addEventListener("click", () => removeCoach(coach, card, remove));
 
-  card.append(name, details, source, remove);
+  const draft = document.createElement("a");
+  draft.className = "button compact-button";
+  draft.href = `/outreach.html?coach=${encodeURIComponent(coach.id)}`;
+  draft.textContent = "Draft outreach";
+
+  card.append(name, details, source, draft, remove);
   return card;
 }
 
