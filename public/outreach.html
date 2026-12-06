@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach Draft | GlobalRecruit Hub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">GlobalRecruit Hub</a>
+    <nav aria-label="Main navigation">
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/saved-coaches.html">Saved coaches</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <span class="tag">Review before sending</span>
+    <h1>Personalized outreach draft</h1>
+    <p id="outreach-context">Preparing your draft...</p>
+    <p class="notice">GlobalRecruit Hub never sends email for you. Review and personalize this draft, attach your recruiting PDF manually, then use your own email app to send it.</p>
+    <p id="outreach-message" class="form-message" role="status" aria-live="polite"></p>
+
+    <section id="outreach-form" class="outreach-card" hidden>
+      <label for="outreach-subject">Subject</label>
+      <input id="outreach-subject" maxlength="180">
+      <label for="outreach-body">Email draft</label>
+      <textarea id="outreach-body" rows="15" maxlength="4000"></textarea>
+      <div class="outreach-actions">
+        <button id="copy-draft" class="nav-button" type="button">Copy draft</button>
+        <a id="open-mailto" class="button compact-button" href="#">Open in email app</a>
+      </div>
+    </section>
+  </main>
+  <script src="/js/outreach.js" defer></script>
+</body>
+</html>

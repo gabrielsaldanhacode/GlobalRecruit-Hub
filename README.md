@@ -50,6 +50,10 @@ Open `/coaches.html` from the dashboard. The directory contains five manually ch
 
 Use **Save coach** in the directory to keep a private shortlist, or open `/saved-coaches.html` from the dashboard to view and remove saved contacts. `POST /api/saved-coaches` and `DELETE /api/saved-coaches/:coachId` require a signed-in athlete and use the session athlete ID, so one athlete cannot view or change another athlete's shortlist. The database enforces one saved relationship per athlete and coach; saving the same coach again is safe and does not create a duplicate.
 
+## Outreach drafts
+
+From a saved coach, choose **Draft outreach** to open an editable email draft. The server builds it only from the athlete's saved profile and the selected coach's reviewed directory information. `POST /api/outreach/draft` rejects unsaved contacts and incomplete profiles. The app never sends email: the athlete reviews the text, copies it or opens their own email app where supported, and attaches the recruiting PDF manually.
+
 ## Recruiting PDF
 
 The dashboard downloads a PDF from `GET /api/recruiting-pdf`. The endpoint requires a session, reads the athlete's saved profile, and returns a helpful 422 error for incomplete required information. The file includes athletic and academic details and a clickable highlight URL when provided. Deploy with dependencies installed from the committed lockfile.
