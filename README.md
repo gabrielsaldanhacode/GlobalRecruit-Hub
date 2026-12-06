@@ -72,7 +72,7 @@ Open `/outreach-tracker.html` from a saved coach or the saved-coaches navigation
 
 ## Recruiting PDF
 
-The dashboard downloads a PDF from `GET /api/recruiting-pdf`. The endpoint requires a session, reads the athlete's saved profile, and returns a helpful 422 error for incomplete required information. The file includes athletic and academic details and a clickable highlight URL when provided. Deploy with dependencies installed from the committed lockfile.
+The dashboard downloads a PDF from `GET /api/recruiting-pdf`. Choose **Classic profile** for a traditional, detail-forward page or **Coach-ready summary** for grouped athlete, academic, achievement, and highlight sections. The endpoint requires a session, reads the athlete's saved profile, and returns a helpful 422 error for incomplete required information. A valid optional highlight URL and optional athlete-confirmed achievements appear only when supplied. The layout parameter is limited to `classic` or `coach-ready`; other values are rejected. Deploy with dependencies installed from the committed lockfile.
 
 ## Troubleshooting
 

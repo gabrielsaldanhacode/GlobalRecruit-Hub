@@ -1,7 +1,7 @@
 const page = document.getElementById("profile-page");
 const form = document.getElementById("profile-form");
 const message = document.getElementById("profile-message");
-const fields = ["full_name", "country", "sport", "position", "academic_context", "gpa", "graduation_year", "highlight_url"];
+const fields = ["full_name", "country", "sport", "position", "academic_context", "achievements", "gpa", "graduation_year", "highlight_url"];
 
 async function loadProfile() {
   try {

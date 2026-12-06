@@ -34,7 +34,12 @@
 
       <div class="feature-card">
         <h2>Recruiting PDF</h2>
-        <p>Download your professional athlete resume.</p>
+        <p>Choose a layout and download your professional athlete resume.</p>
+        <label class="pdf-layout-label" for="pdf-layout">Layout</label>
+        <select id="pdf-layout">
+          <option value="classic">Classic profile</option>
+          <option value="coach-ready">Coach-ready summary</option>
+        </select>
         <a class="button" id="download-pdf" href="/api/recruiting-pdf">Download PDF</a>
       </div>
 
