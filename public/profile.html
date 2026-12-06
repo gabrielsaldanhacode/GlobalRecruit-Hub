@@ -7,15 +7,17 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="logo" href="/">GlobalRecruit Hub</a>
     <nav aria-label="Account navigation"><a href="/dashboard.html">Dashboard</a></nav>
   </header>
   <main class="auth-container" hidden id="profile-page">
-    <section class="auth-card">
+    <section id="main-content" class="auth-card">
       <span class="tag">Athlete profile</span>
       <h1>Your recruiting details</h1>
       <p>Save the details you want to reuse in recruiting materials.</p>
+      <p class="form-help">This profile is private to your signed-in account. Enter only information you are comfortable sharing in your recruiting materials.</p>
       <form id="profile-form">
         <label for="full_name">Full name</label><input id="full_name" required maxlength="150" autocomplete="name">
         <label for="country">Country</label><input id="country" required maxlength="100" autocomplete="country-name">
