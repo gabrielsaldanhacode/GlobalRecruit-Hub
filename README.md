@@ -44,7 +44,19 @@ After signing in, open `/profile.html` from the dashboard. `GET /api/profile` re
 
 ## Coach directory
 
-Open `/coaches.html` from the dashboard. The directory contains five manually checked men's soccer contacts from official athletics pages, each with a source link and review date. Search by coach or school and narrow the list by sport, state, or division. Contact information is a snapshot. Recheck the official source before outreach. Edit `src/data/coaches.js` only after checking the official page and updating the review date.
+Open `/coaches.html` from the dashboard. The directory contains five manually checked men's soccer contacts from official athletics pages, each with a source link and review date. Search by coach or school and narrow the list by sport, state, or division. Contact information is a snapshot. Recheck the official source before outreach. A directory listing never guarantees admission, immigration eligibility, roster placement, financial aid, or a scholarship. Edit `src/data/coaches.js` only after checking the official page and updating the review date.
+
+## Responsible use and final checks
+
+Athlete profiles, saved coaches, and outreach records are scoped to the authenticated athlete. Enter only recruiting information you are comfortable sharing with a coach. The site does not send email, promise a recruiting outcome, or make immigration, admission, roster, or financial-aid decisions.
+
+Before a final submission or deployment, complete this manual smoke test:
+
+1. In a private browser session, confirm that `/dashboard.html`, `/profile.html`, `/saved-coaches.html`, `/outreach.html`, `/outreach-tracker.html`, and their API routes redirect or return 401 before sign-in.
+2. Sign in as Athlete A and create a profile, saved coach, and outreach record. Sign in as Athlete B and confirm none of Athlete A's profile, saved coaches, or outreach records appear.
+3. On the coach directory, confirm every card shows an official-source link and a checked date. Open the source before using a contact.
+4. Use only the keyboard: Tab from the visible **Skip to main content** link through navigation, filters/forms, and buttons. Confirm each focused control has a visible outline and Enter/Space activates the expected control.
+5. Generate an outreach draft and confirm the app says it does not send email automatically and requires the PDF to be attached manually.
 
 ## Saved coaches
 
