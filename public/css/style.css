@@ -303,6 +303,16 @@ p {
   margin-top: 18px;
 }
 
+.save-coach {
+  display: block;
+  margin-top: 18px;
+}
+
+.save-coach[aria-pressed="true"] {
+  border-color: #37a1ff;
+  color: #a9d5ff;
+}
+
 @media (max-width: 760px) {
   .filter-grid {
     grid-template-columns: 1fr;
